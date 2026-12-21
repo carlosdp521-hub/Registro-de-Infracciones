@@ -32,3 +32,9 @@ Abre el repositorio en Android Studio, permite sincronizar Gradle y ejecuta la c
 
 ## Estado de validación
 Los cambios se publican en una rama de revisión. La compilación Gradle y las pruebas en dispositivo deben ejecutarse antes de considerar esta versión lista para producción.
+
+
+## Pruebas automatizadas
+
+La clase `RutValidatorTest` cubre RUT válidos con y sin formato, dígitos verificadores incorrectos y entradas malformadas. El workflow de GitHub Actions ejecuta las pruebas unitarias y compila el APK de depuración.
+

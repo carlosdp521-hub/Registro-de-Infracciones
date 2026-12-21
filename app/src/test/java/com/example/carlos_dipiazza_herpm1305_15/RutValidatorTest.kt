@@ -26,6 +26,6 @@ class RutValidatorTest {
 
     @Test
     fun acceptsUppercaseKVerifier() {
-        assertTrue(RutValidator.isValid("7.608.642-5"))
+        assertTrue(RutValidator.isValid("76.086.428-5"))
     }
 }

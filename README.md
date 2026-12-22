@@ -32,7 +32,7 @@ Abre el repositorio en Android Studio, permite sincronizar Gradle y ejecuta la c
 - El formulario limita la longitud de los campos para ajustarse al modelo de datos.
 
 ## Estado de validación
-Los cambios se publican en una rama de revisión. La compilación Gradle y las pruebas en dispositivo deben ejecutarse antes de considerar esta versión lista para producción.
+Las mejoras de validación del RUT y la integración continua ya están incorporadas en `main`. GitHub Actions ejecuta las pruebas unitarias y la compilación de depuración. Las pruebas en dispositivo físico siguen siendo una validación manual recomendada antes de cualquier despliegue.
 
 
 ## Pruebas automatizadas

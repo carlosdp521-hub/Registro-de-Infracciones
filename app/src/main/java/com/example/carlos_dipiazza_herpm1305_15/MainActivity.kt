@@ -243,14 +243,27 @@ private fun InfraccionFormDialog(
     var local by remember(initial) { mutableStateOf(initial?.local.orEmpty()) }
     var address by remember(initial) { mutableStateOf(initial?.direccion.orEmpty()) }
     var detail by remember(initial) { mutableStateOf(initial?.infraccion.orEmpty()) }
-    val valid = listOf(rut, local, address, detail).all { it.isNotBlank() }
+    val rutValid = RutValidator.isValid(rut)
+    val valid = listOf(rut, local, address, detail).all { it.isNotBlank() } &&
+        rutValid && local.length <= 120 && address.length <= 250 && detail.length <= 2000
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(rut, { rut = it }, label = { Text("RUT inspector") }, singleLine = true)
+                OutlinedTextField(
+                    value = rut,
+                    onValueChange = { if (it.length <= 12) rut = it },
+                    label = { Text("RUT inspector") },
+                    singleLine = true,
+                    isError = rut.isNotBlank() && !rutValid,
+                    supportingText = {
+                        if (rut.isNotBlank() && !rutValid) {
+                            Text("Ingresa un RUT chileno válido, por ejemplo 12.345.678-5")
+                        }
+                    }
+                )
                 OutlinedTextField(local, { local = it }, label = { Text("Local comercial") }, singleLine = true)
                 OutlinedTextField(address, { address = it }, label = { Text("Dirección") }, singleLine = true)
                 OutlinedTextField(detail, { detail = it }, label = { Text("Infracción cometida") }, minLines = 2)

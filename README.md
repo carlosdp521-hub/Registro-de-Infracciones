@@ -28,7 +28,14 @@ Abre el repositorio en Android Studio, permite sincronizar Gradle y ejecuta la c
 - El ContentProvider usa `exported=false`.
 - No almacenes datos reales de inspectores o comercios en capturas, datos de demostración o repositorios públicos.
 - SQLite no cifra por sí misma los datos. Para información personal real, evalúa cifrado en reposo, control de acceso y políticas de retención.
-- El RUT se valida actualmente como campo obligatorio, no mediante el algoritmo de dígito verificador chileno.
+- El RUT del inspector se valida mediante el dígito verificador chileno módulo 11.
+- El formulario limita la longitud de los campos para ajustarse al modelo de datos.
 
 ## Estado de validación
 Los cambios se publican en una rama de revisión. La compilación Gradle y las pruebas en dispositivo deben ejecutarse antes de considerar esta versión lista para producción.
+
+
+## Pruebas automatizadas
+
+La clase `RutValidatorTest` cubre RUT válidos con y sin formato, dígitos verificadores incorrectos y entradas malformadas. El workflow de GitHub Actions ejecuta las pruebas unitarias y compila el APK de depuración.
+
